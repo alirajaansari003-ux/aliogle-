@@ -1,49 +1,58 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aliogle</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aliogle - India Ka Sabse Smart Search</title>
 <style>
-body{margin:0;font-family:Arial;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:white;min-height:100vh;text-align:center}
-.logo{font-size:65px;font-weight:900;margin-top:50px}
-.logo b:nth-child(1){color:#4285F4}.logo b:nth-child(2){color:#EA4335}.logo b:nth-child(3){color:#FBBC05}.logo b:nth-child(4){color:#4285F4}.logo b:nth-child(5){color:#34A853}.logo b:nth-child(6){color:#EA4335}.logo b:nth-child(7){color:#FBBC05}
-.box{width:92%;max-width:650px;margin:25px auto;display:flex;background:white;border-radius:50px;overflow:hidden;padding:5px}
-.box input{flex:1;padding:15px 20px;border:none;outline:none;font-size:18px}
-.box button{border:none;border-radius:50%;width:50px;height:50px;font-size:22px;background:#f1f1f1}
-.box button:last-child{background:#4285F4;color:white}
-#results{text-align:left;max-width:650px;margin:20px auto;padding:0 15px;background:white;color:black;border-radius:15px}
-.item{padding:15px;border-bottom:1px solid #eee}
-.item a{font-size:18px;color:#1a0dab;text-decoration:none;font-weight:bold}
-.item p{color:#444;font-size:14px}
-</style>
-</head>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;color:#202124;text-align:center;padding:12px}
+.top{display:flex;justify-content:flex-end;gap:12px;font-size:14px;flex-wrap:wrap}.top a{color:#333;text-decoration:none}
+.logo{font-size:55px;font-weight:900;margin:18px 0 5px}.logo span:nth-child(1){color:#4285F4}.logo span:nth-child(2){color:#EA4335}.logo span:nth-child(3){color:#FBBC05}.logo span:nth-child(4){color:#4285F4}.logo span:nth-child(5){color:#34A853}.logo span:nth-child(6){color:#EA4335}.logo span:nth-child(7){color:#FBBC05}
+p{color:#666;margin-bottom:12px}
+.apps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.apps a{padding:8px 12px;border:1px solid #dadce0;border-radius:20px;text-decoration:none;color:#333;font-size:13px;background:#f8f9fa}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.tabs button{padding:8px 14px;border:1px solid #dadce0;border-radius:20px;background:#fff;cursor:pointer}.tabs button.active{background:#1a73e8;color:#fff}
+.search{max-width:600px;margin:0 auto;display:flex;align-items:center;border:1px solid #dfe1e5;border-radius:30px;padding:10px 15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.search input{flex:1;border:0;outline:0;font-size:17px;padding:5px}.search button{border:0;background:0;font-size:20px;cursor:pointer;margin-left:5px}
+.btns{margin:12px}.btns button{padding:10px 18px;margin:5px;border:0;background:#f8f9fa;border-radius:8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:600px;margin:15px auto;text-align:left}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;background:#f8f9fa}.card b{display:block;margin-bottom:6px}.card input,.card select{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;margin-top:5px}.card button{margin-top:8px;padding:8px 12px;border:0;background:#1a73e8;color:#fff;border-radius:8px;width:100%}
+#out{max-width:600px;margin:10px auto;text-align:left;background:#e8f0fe;padding:12px;border-radius:10px;display:none}
+.game{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.game button{width:48px;height:48px;font-size:22px}
+footer{margin:20px;color:#888;font-size:13px}
+</style></head>
 <body>
-<div class="logo"><b>A</b><b>l</b><b>i</b><b>o</b><b>g</b><b>l</b><b>e</b></div>
-<p>India Ka Sabse Smart Search</p>
-<div class="box"><input id="q" placeholder="Kuch bhi search karo..."><button onclick="voice()">🎤</button><button onclick="search()">🔍</button></div>
-<div id="results"></div>
+<div class="top"><a href="https://mail.google.com">Gmail</a><a href="https://www.google.com/imghp">Images</a><a href="https://drive.google.com">Drive</a><a href="https://www.youtube.com">YouTube</a><a href="https://maps.google.com">Maps</a><a href="https://photos.google.com">Photos</a></div>
+<div class="logo"><span>A</span><span>l</span><span>i</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+<p>🇮🇳 India Ka Sabse Smart Search - By Ali Raja, Patan</p>
+<div class="apps">
+<a href="https://mail.google.com">📧 Gmail</a><a href="https://www.youtube.com">▶️ YouTube</a><a href="https://drive.google.com">💾 Drive</a><a href="https://maps.google.com">🗺️ Maps</a><a href="https://photos.google.com">🖼️ Photos</a><a href="https://play.google.com">▶️ Play Store</a><a href="https://translate.google.com">🌐 Translate</a><a href="https://calendar.google.com">📅 Calendar</a><a href="https://news.google.com">📰 News</a><a href="https://meet.google.com">📹 Meet</a>
+</div>
+<div class="tabs" id="tabs">
+<button class="active" onclick="setTab('all',this)">🔍 All</button><button onclick="setTab('img',this)">🖼️ Images</button><button onclick="setTab('vid',this)">🎥 Videos</button><button onclick="setTab('news',this)">📰 News</button><button onclick="setTab('map',this)">🗺️ Maps</button><button onclick="setTab('shop',this)">🛍️ Shopping</button><button onclick="setTab('book',this)">📚 Books</button>
+</div>
+<div class="search"><span>🔍</span><input id="q" placeholder="Aliogle me search karo..."><button onclick="mic()">🎤</button><button onclick="clearQ()">✖</button></div>
+<div class="btns"><button onclick="search()">Aliogle Search</button><button onclick="lucky()">I'm Feeling Lucky</button></div>
+<div id="out"></div>
+<div class="grid">
+<div class="card"><b>🧮 Calculator</b><input id="calc" placeholder="Jaise 5+5*2"><button onclick="doCalc()">Calculate</button><div id="calcR"></div></div>
+<div class="card"><b>💱 Currency - Dollar to Rupee</b><input id="cur" type="number" placeholder="Dollar likho"><button onclick="document.getElementById('curR').innerText='= ₹ '+(document.getElementById('cur').value*88)">Convert</button><div id="curR"></div></div>
+<div class="card"><b>🌦️ Patan Mausam</b><button onclick="window.open('https://www.google.com/search?q=weather+Patan+Madhya+Pradesh')">Mausam Dekho</button></div>
+<div class="card"><b>🌐 Translate</b><input id="tr" placeholder="Hello likho"><button onclick="window.open('https://translate.google.com/?sl=en&tl=hi&text='+encodeURIComponent(document.getElementById('tr').value))">Hindi Me Karo</button></div>
+<div class="card"><b>📖 Dictionary</b><input id="dic" placeholder="Word likho"><button onclick="window.open('https://www.google.com/search?q=meaning+'+encodeURIComponent(document.getElementById('dic').value))">Meaning Dekho</button></div>
+<div class="card"><b>🎮 Tic Tac Toe</b><div class="game" id="game"></div><button onclick="resetGame()">Naya Game</button></div>
+<div class="card"><b>🔥 Trending</b><p style="margin-top:5px">• Patan Mandi Bhav<br>• MP Board Result<br>• Cricket Score<br>• Train Time Patan</p><button onclick="window.open('https://trends.google.com/trends/trendingsearches/daily?geo=IN')">Aur Trending</button></div>
+<div class="card"><b>🎬 YouTube Search</b><input id="yt" placeholder="Video search karo"><button onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(document.getElementById('yt').value))">YouTube Pe Dekho</button></div>
+</div>
+<footer>Made with ❤️ by Ali Raja - Patan, MP | Aliogle © 2026<br>Ye Ali ka apna search hai, Google se inspired hai.</footer>
 <script>
-function voice(){
-let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!Rec){alert('Chrome me chalega');return;}
-let r=new Rec(); r.lang='hi-IN';
-r.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;search();}
-r.start();
-}
-async function search(){
-let query=document.getElementById('q').value.trim();
-if(!query) return;
-let box=document.getElementById('results');
-box.innerHTML='<p style="padding:15px">Searching...</p>';
-let res=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(query)+'&format=json&origin=*&srlimit=10');
-let data=await res.json();
-let html='';
-data.query.search.forEach(item=>{
-html+='<div class="item"><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(item.title)+'" target="_blank">'+item.title+'</a><p>'+item.snippet.replace(/<[^>]*>/g,'')+'</p></div>';
-});
-box.innerHTML=html;
-}
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') search()});
-</script>
-</body>
-</html>
+let tab='all',board=['','','','','','','','',''],turn='X';
+function setTab(t,el){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function search(){let q=document.getElementById('q').value;if(!q)return alert('Kuch likho Ali!');let url=tab=='img'?'https://www.google.com/search?tbm=isch&q=':tab=='vid'?'https://www.youtube.com/results?search_query=':tab=='news'?'https://news.google.com/search?q=':tab=='map'?'https://www.google.com/maps/search/':tab=='shop'?'https://www.google.com/search?tbm=shop&q=':tab=='book'?'https://www.google.com/search?tbm=bks&q=':'https://www.google.com/search?q=';window.open(url+encodeURIComponent(q));show('Searching: '+q)}
+function lucky(){let q=document.getElementById('q').value||'Patan';window.open('https://www.google.com/search?btnI=1&q='+encodeURIComponent(q))}
+function mic(){let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='hi-IN';r.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;search()};r.start()}
+function clearQ(){document.getElementById('q').value=''}
+function show(t){let o=document.getElementById('out');o.style.display='block';o.innerText=t}
+function doCalc(){try{document.getElementById('calcR').innerText='= '+eval(document.getElementById('calc').value)}catch(e){document.getElementById('calcR').innerText='Galat hai Ali!'}}
+function draw(){document.getElementById('game').innerHTML=board.map((v,i)=>`<button onclick="play(${i})">${v}</button>`).join('')}
+function play(i){if(board[i])return;board[i]=turn;turn=turn=='X'?'O':'X';draw()}
+function resetGame(){board=['','','','','','','','',''];turn='X';draw()}draw();
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key=='Enter')search()});
+</script></body></html>
