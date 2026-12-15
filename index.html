@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aliogle - India Ka Sabse Smart Search</title>
+<title>Aliogle - Google Jaisa Sab Kuch</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff;color:#202124;text-align:center;padding:12px}
 .top{display:flex;justify-content:flex-end;gap:12px;font-size:14px;flex-wrap:wrap}.top a{color:#333;text-decoration:none}
-.logo{font-size:55px;font-weight:900;margin:18px 0 5px}.logo span:nth-child(1){color:#4285F4}.logo span:nth-child(2){color:#EA4335}.logo span:nth-child(3){color:#FBBC05}.logo span:nth-child(4){color:#4285F4}.logo span:nth-child(5){color:#34A853}.logo span:nth-child(6){color:#EA4335}.logo span:nth-child(7){color:#FBBC05}
-p{color:#666;margin-bottom:12px}
+.logo{font-size:52px;font-weight:900;margin:15px 0 5px}.logo span:nth-child(1){color:#4285F4}.logo span:nth-child(2){color:#EA4335}.logo span:nth-child(3){color:#FBBC05}.logo span:nth-child(4){color:#4285F4}.logo span:nth-child(5){color:#34A853}.logo span:nth-child(6){color:#EA4335}.logo span:nth-child(7){color:#FBBC05}
+p{color:#666;margin-bottom:10px}
 .apps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.apps a{padding:8px 12px;border:1px solid #dadce0;border-radius:20px;text-decoration:none;color:#333;font-size:13px;background:#f8f9fa}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.tabs button{padding:8px 14px;border:1px solid #dadce0;border-radius:20px;background:#fff;cursor:pointer}.tabs button.active{background:#1a73e8;color:#fff}.tabs button.ai{background:linear-gradient(90deg,#4285F4,#9b72cb,#d96570);color:#fff;border:0}
 .search{max-width:600px;margin:0 auto;display:flex;align-items:center;border:1px solid #dfe1e5;border-radius:30px;padding:10px 15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .search input{flex:1;border:0;outline:0;font-size:17px;padding:5px}.search button{border:0;background:0;font-size:20px;cursor:pointer;margin-left:5px}
 .btns{margin:12px}.btns button{padding:10px 18px;margin:5px;border:0;background:#f8f9fa;border-radius:8px;cursor:pointer}
-#aiBox{max-width:600px;margin:10px auto;display:none;text-align:left;border:1px solid #d3e3fd;border-radius:16px;padding:14px;background:linear-gradient(180deg,#f0f4ff,#fff)}
-#aiBox h3{color:#1a73e8}#aiAns{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px;margin:10px 0;min-height:60px;white-space:pre-wrap}
-#aiBox input{width:100%;padding:10px;border:1px solid #ddd;border-radius:20px;margin-top:5px}#aiBox button{margin-top:8px;padding:9px 14px;border:0;background:#1a73e8;color:#fff;border-radius:20px;width:100%}
+.box{max-width:600px;margin:10px auto;display:none;text-align:left;border:1px solid #d3e3fd;border-radius:16px;padding:14px;background:#f0f4ff}
+.box h3{color:#1a73e8}.box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:20px;margin-top:8px}.box button{margin-top:8px;padding:9px 14px;border:0;background:#1a73e8;color:#fff;border-radius:20px;width:100%}
+#aiAns{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px;margin:10px 0;min-height:60px;white-space:pre-wrap}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:600px;margin:15px auto;text-align:left}
-.card{border:1px solid #eee;border-radius:12px;padding:12px;background:#f8f9fa}.card b{display:block;margin-bottom:6px}.card input{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;margin-top:5px}.card button{margin-top:8px;padding:8px 12px;border:0;background:#1a73e8;color:#fff;border-radius:8px;width:100%}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;background:#f8f9fa}.card b{display:block;margin-bottom:6px}.card input{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;margin-top:5px}.card button{margin-top:8px;padding:8px 12px;border:0;background:#1a73e8;color:#fff;border-radius:8px;width:100%}.card img{width:100%;border-radius:8px;margin-top:8px;display:none}
 #out{max-width:600px;margin:10px auto;text-align:left;background:#e8f0fe;padding:12px;border-radius:10px;display:none}
 .game{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.game button{width:48px;height:48px;font-size:22px}
 #mapBox{max-width:600px;margin:10px auto;display:none;text-align:left;border:1px solid #ddd;border-radius:14px;padding:12px;background:#f8f9fa}
@@ -24,59 +24,48 @@ p{color:#666;margin-bottom:12px}
 footer{margin:20px;color:#888;font-size:13px}
 </style></head>
 <body>
-<div class="top"><a href="https://mail.google.com">Gmail</a><a href="https://www.google.com/imghp">Images</a><a href="https://drive.google.com">Drive</a><a href="https://www.youtube.com">YouTube</a><a href="https://maps.google.com">Maps</a></div>
+<div class="top"><a href="https://mail.google.com">Gmail</a><a href="https://www.google.com/imghp">Images</a><a href="https://drive.google.com">Drive</a><a href="https://www.youtube.com">YouTube</a><a href="https://maps.google.com">Maps</a><a href="https://gemini.google.com">Gemini</a></div>
 <div class="logo"><span>A</span><span>l</span><span>i</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
-<p>🇮🇳 India Ka Sabse Smart Search - By Ali Raja</p>
-<div class="apps"><a href="https://mail.google.com">📧 Gmail</a><a href="https://www.youtube.com">▶️ YouTube</a><a href="https://drive.google.com">💾 Drive</a><a href="https://maps.google.com">🗺️ Maps</a><a href="https://photos.google.com">🖼️ Photos</a><a href="https://play.google.com">▶️ Play Store</a><a href="https://translate.google.com">🌐 Translate</a><a href="https://news.google.com">📰 News</a></div>
+<p>🇮🇳 Google Ke Sare Feature - Ek Jagah | By Ali Raja</p>
+<div class="apps"><a href="https://mail.google.com">📧 Gmail</a><a href="https://www.youtube.com">▶️ YouTube</a><a href="https://drive.google.com">💾 Drive</a><a href="https://maps.google.com">🗺️ Maps</a><a href="https://photos.google.com">🖼️ Photos</a><a href="https://play.google.com">▶️ Play Store</a><a href="https://translate.google.com">🌐 Translate</a><a href="https://news.google.com">📰 News</a><a href="https://gemini.google.com">✨ Gemini</a><a href="https://lens.google.com">📸 Lens</a><a href="https://pay.google.com">💳 GPay</a><a href="https://meet.google.com">📹 Meet</a><a href="https://classroom.google.com">📚 Classroom</a><a href="https://calendar.google.com">📅 Calendar</a><a href="https://keep.google.com">📝 Keep</a><a href="https://docs.google.com">📄 Docs</a></div>
 <div class="tabs">
-<button class="ai" onclick="showAI()">✨ AI Mode</button>
-<button class="active" onclick="setTab('all',this);hideAI()">🔍 All</button><button onclick="setTab('img',this);hideAI()">🖼️ Images</button><button onclick="setTab('vid',this);hideAI()">🎥 Videos</button><button onclick="setTab('news',this);hideAI()">📰 News</button><button onclick="setTab('map',this);hideAI()">🗺️ Maps</button><button onclick="setTab('shop',this);hideAI()">🛍️ Shopping</button><button onclick="setTab('book',this);hideAI()">📚 Books</button>
+<button class="ai" onclick="showBox('aiBox')">✨ AI Mode</button>
+<button onclick="showBox('lensBox')">📸 Lens</button>
+<button onclick="showBox('voiceBox')">🎤 Voice AI</button>
+<button class="active" onclick="setTab('all',this)">🔍 All</button><button onclick="setTab('img',this)">🖼️ Images</button><button onclick="setTab('vid',this)">🎥 Videos</button><button onclick="setTab('news',this)">📰 News</button><button onclick="setTab('map',this)">🗺️ Maps</button><button onclick="setTab('shop',this)">🛍️ Shopping</button><button onclick="setTab('book',this)">📚 Books</button><button onclick="setTab('finance',this)">📈 Finance</button>
 </div>
-<div id="aiBox"><h3>✨ Aliogle AI - Ali ka AI</h3><p style="margin:5px 0">Google ke Gemini jaisa, alag se!</p><div id="aiAns">Namaste Ali! 🙏 Kuch bhi pucho - jaise "Mausam kaisa hai?", "Maths sikhao"</div><input id="aiQ" placeholder="AI se kuch pucho..."><button onclick="askAI()">AI Se Pucho ✨</button><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button onclick="quickAI('Mujhe joke sunao')" style="width:auto;background:#f0f4ff;color:#1a73e8">Joke</button><button onclick="quickAI('Padhai me madad karo')" style="width:auto;background:#f0f4ff;color:#1a73e8">Padhai</button></div></div>
-<div class="search"><span>🔍</span><input id="q" placeholder="Aliogle me search karo..."><button onclick="mic()">🎤</button><button onclick="clearQ()">✖</button></div>
+<div id="aiBox" class="box"><h3>✨ Aliogle AI - Gemini Jaisa</h3><div id="aiAns">Namaste Ali! 🙏 Kuch bhi pucho!</div><input id="aiQ" placeholder="AI se kuch pucho..."><button onclick="askAI()">AI Se Pucho ✨</button></div>
+<div id="lensBox" class="box"><h3>📸 Google Lens Jaisa - Photo Se Search</h3><p>Photo chuno, Aliogle batayega ye kya hai!</p><input type="file" accept="image/*" onchange="previewLens(this)"><img id="lensImg"><button onclick="window.open('https://lens.google.com')">Lens Me Kholo ↗</button><div id="lensRes" style="margin-top:8px;background:#fff;padding:10px;border-radius:8px">Photo chuno Ali!</div></div>
+<div id="voiceBox" class="box"><h3>🎤 Voice AI - Bol Ke Baat Karo</h3><p>Bol ke pucho, AI bol ke jawab dega!</p><button onclick="voiceAI()">🎤 Bol Ke Pucho</button><div id="voiceRes" style="margin-top:8px;background:#fff;padding:10px;border-radius:8px">Mic dabao aur bolo...</div></div>
+<div class="search"><span>🔍</span><input id="q" placeholder="Aliogle me search karo..."><button onclick="mic()">🎤</button><button onclick="showBox('lensBox')">📸</button><button onclick="clearQ()">✖</button></div>
 <div class="btns"><button onclick="search()">Aliogle Search</button><button onclick="lucky()">I'm Feeling Lucky</button></div>
 <div id="out"></div>
 <div id="mapBox"><h3>🌍 Tumhari Location - World Map</h3><div id="locInfo" style="margin:8px 0;background:#fff;padding:10px;border-radius:8px">Location le raha hu...</div><iframe id="mapFrame" src="https://www.openstreetmap.org/export/embed.html?bbox=78.0%2C20.0%2C82.0%2C24.0&layer=map"></iframe><br><a id="gmapLink" href="https://www.google.com/maps" target="_blank" style="display:block;text-align:center;margin-top:8px;color:#1a73e8">Google Maps Me Kholo ↗</a></div>
 <div class="grid">
-<div class="card"><b>📍 Meri Location + World Map</b><p style="font-size:13px">GPS + IP se tumhari jagah + Map</p><button onclick="getLoc()">📍 Meri Location Dekho</button><div id="locMini"></div></div>
-<div class="card"><b>🧮 Calculator</b><input id="calc" placeholder="Jaise 5+5*2"><button onclick="doCalc()">Calculate</button><div id="calcR"></div></div>
-<div class="card"><b>💱 Dollar to Rupee</b><input id="cur" type="number" placeholder="Dollar likho"><button onclick="document.getElementById('curR').innerText='= ₹ '+(document.getElementById('cur').value*88)">Convert</button><div id="curR"></div></div>
-<div class="card"><b>🌦️ Mausam</b><button onclick="window.open('https://www.google.com/search?q=weather')">Mausam Dekho</button></div>
-<div class="card"><b>🌐 Translate</b><input id="tr" placeholder="Hello likho"><button onclick="window.open('https://translate.google.com/?sl=en&tl=hi&text='+encodeURIComponent(document.getElementById('tr').value))">Hindi Me Karo</button></div>
+<div class="card"><b>📍 Location + World Map</b><button onclick="getLoc()">📍 Meri Location Dekho</button><div id="locMini"></div></div>
+<div class="card"><b>🧮 Calculator</b><input id="calc" placeholder="5+5*2"><button onclick="doCalc()">Calculate</button><div id="calcR"></div></div>
+<div class="card"><b>💱 Currency + Finance</b><input id="cur" type="number" placeholder="Dollar"><button onclick="document.getElementById('curR').innerText='= ₹ '+(document.getElementById('cur').value*88)">Convert</button><div id="curR"></div><button onclick="window.open('https://www.google.com/finance')">Stock / Gold Rate ↗</button></div>
+<div class="card"><b>🌦️ Mausam + News</b><button onclick="window.open('https://www.google.com/search?q=weather')">Mausam</button><button onclick="window.open('https://news.google.com')">Live News ↗</button></div>
+<div class="card"><b>🌐 Translate</b><input id="tr" placeholder="Hello"><button onclick="window.open('https://translate.google.com/?sl=en&tl=hi&text='+encodeURIComponent(document.getElementById('tr').value))">Hindi Me Karo</button></div>
+<div class="card"><b>📚 Classroom / School</b><button onclick="window.open('https://www.google.com/search?q=MP+Board+notes')">MP Board Notes ↗</button></div>
 <div class="card"><b>🎮 Tic Tac Toe</b><div class="game" id="game"></div><button onclick="resetGame()">Naya Game</button></div>
+<div class="card"><b>🔥 Trending</b><p>• MP Board Result<br>• Cricket Score<br>• Train Time</p><button onclick="window.open('https://trends.google.com/trends/trendingsearches/daily?geo=IN')">Trending ↗</button></div>
 </div>
-<footer>Made with ❤️ by Ali Raja | Aliogle © 2026</footer>
+<footer>Made with ❤️ by Ali Raja | Aliogle © 2026 - Google Jaisa Sab Kuch</footer>
 <script>
 let tab='all',board=['','','','','','','','',''],turn='X';
 function setTab(t,el){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
-function showAI(){document.getElementById('aiBox').style.display='block';document.getElementById('aiBox').scrollIntoView({behavior:'smooth'})}
-function hideAI(){document.getElementById('aiBox').style.display='none'}
-function search(){let q=document.getElementById('q').value;if(!q)return alert('Kuch likho Ali!');let url=tab=='img'?'https://www.google.com/search?tbm=isch&q=':tab=='vid'?'https://www.youtube.com/results?search_query=':tab=='news'?'https://news.google.com/search?q=':tab=='map'?'https://www.google.com/maps/search/':tab=='shop'?'https://www.google.com/search?tbm=shop&q=':tab=='book'?'https://www.google.com/search?tbm=bks&q=':'https://www.google.com/search?q=';window.open(url+encodeURIComponent(q));show('Searching: '+q)}
+function showBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');let e=document.getElementById(id);e.style.display='block';e.scrollIntoView({behavior:'smooth'})}
+function search(){let q=document.getElementById('q').value;if(!q)return alert('Kuch likho Ali!');let url=tab=='img'?'https://www.google.com/search?tbm=isch&q=':tab=='vid'?'https://www.youtube.com/results?search_query=':tab=='news'?'https://news.google.com/search?q=':tab=='map'?'https://www.google.com/maps/search/':tab=='shop'?'https://www.google.com/search?tbm=shop&q=':tab=='book'?'https://www.google.com/search?tbm=bks&q=':tab=='finance'?'https://www.google.com/finance/quote/':'https://www.google.com/search?q=';window.open(url+encodeURIComponent(q));show('Searching: '+q)}
 function lucky(){let q=document.getElementById('q').value||'India';window.open('https://www.google.com/search?btnI=1&q='+encodeURIComponent(q))}
 function mic(){let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='hi-IN';r.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;search()};r.start()}
 function clearQ(){document.getElementById('q').value=''}
 function show(t){let o=document.getElementById('out');o.style.display='block';o.innerText=t}
 function doCalc(){try{document.getElementById('calcR').innerText='= '+eval(document.getElementById('calc').value)}catch(e){document.getElementById('calcR').innerText='Galat hai Ali!'}}
-function quickAI(t){document.getElementById('aiQ').value=t;askAI()}
-function askAI(){let q=document.getElementById('aiQ').value.toLowerCase();let a=document.getElementById('aiAns');if(!q){a.innerText='Pehle kuch likho Ali!';return}
-a.innerText='Soch raha hu...';
-setTimeout(()=>{if(q.includes('joke')||q.includes('hasao'))a.innerText='😂 Joke:\nTeacher: Tum itne late kyu aaye?\nAli: Sir, Aliogle pe search kar raha tha ki school jana zaroori hai kya!';else if(q.includes('padhai')||q.includes('maths'))a.innerText='📚 Padhai Tip:\nRoz 1 ghanta Maths, 1 ghanta English karo.';else if(q.includes('mausam'))a.innerText='🌦️ Mausam dekhne ke liye Mausam wala button dabao!';else if(q.includes('kaun')||q.includes('tum'))a.innerText='Main Aliogle AI hu! ✨ Ali Raja ne mujhe banaya hai!';else if(q.includes('hello')||q.includes('hi')||q.includes('namaste'))a.innerText='Namaste Ali! 🙏 Kaise ho?';else a.innerText='Ali, tumne pucha: "'+document.getElementById('aiQ').value+'"\nIske baare me Search me likh ke Aliogle Search dabao! ✨';},600)}
-function getLoc(){
-document.getElementById('mapBox').style.display='block';
-document.getElementById('mapBox').scrollIntoView({behavior:'smooth'});
-document.getElementById('locInfo').innerText='Location le raha hu... Allow dabao!';
-fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
-document.getElementById('locInfo').innerHTML='🌐 <b>IP Address:</b> '+d.ip+'<br>🏙️ <b>Sheher:</b> '+(d.city||'')+', '+(d.region||'')+'<br>🇮🇳 <b>Desh:</b> '+(d.country_name||'');
-document.getElementById('locMini').innerHTML='IP: '+d.ip+'<br>Sheher: '+(d.city||'');
-if(d.latitude){let lat=d.latitude,lon=d.longitude;document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(lon-0.3)+'%2C'+(lat-0.3)+'%2C'+(lon+0.3)+'%2C'+(lat+0.3)+'&layer=map&marker='+lat+'%2C'+lon;document.getElementById('gmapLink').href='https://www.google.com/maps?q='+lat+','+lon;}
-}).catch(e=>{document.getElementById('locInfo').innerText='IP nahi mila, GPS try kar raha hu...'});
-if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{
-let lat=pos.coords.latitude,lon=pos.coords.longitude;
-document.getElementById('locInfo').innerHTML+='<br><br>📍 <b>GPS Location:</b><br>Latitude: '+lat+'<br>Longitude: '+lon+'<br><b>Accuracy:</b> '+Math.round(pos.coords.accuracy)+' meter';
-document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(lon-0.2)+'%2C'+(lat-0.2)+'%2C'+(lon+0.2)+'%2C'+(lat+0.2)+'&layer=map&marker='+lat+'%2C'+lon;
-document.getElementById('gmapLink').href='https://www.google.com/maps?q='+lat+','+lon;
-},err=>{document.getElementById('locInfo').innerHTML+='<br>GPS Allow nahi kiya!';});}else{document.getElementById('locInfo').innerHTML+='<br>GPS support nahi hai!';}
-}
+function askAI(){let q=document.getElementById('aiQ').value.toLowerCase();let a=document.getElementById('aiAns');if(!q){a.innerText='Pehle kuch likho!';return}a.innerText='Soch raha hu...';setTimeout(()=>{if(q.includes('joke'))a.innerText='😂 Teacher: Late kyu aaye?\nAli: Aliogle pe search kar raha tha school jana zaroori hai kya!';else if(q.includes('padhai')||q.includes('maths'))a.innerText='📚 Roz 1 ghanta Maths karo!';else if(q.includes('mausam'))a.innerText='🌦️ Mausam button dabao!';else if(q.includes('kaun')||q.includes('tum'))a.innerText='Main Aliogle AI hu! Ali Raja ne banaya!';else a.innerText='Tumne pucha: "'+document.getElementById('aiQ').value+'"\nSearch me likh ke Aliogle Search dabao! ✨';},600)}
+function previewLens(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let img=document.getElementById('lensImg');img.src=e.target.result;img.style.display='block';document.getElementById('lensRes').innerText='📸 Photo mil gayi! Ye photo Google Lens me daal ke search karo - upar Lens Me Kholo dabao! Ye kis cheez ki photo hai, Lens batayega!'};r.readAsDataURL(f)}
+function voiceAI(){let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='hi-IN';document.getElementById('voiceRes').innerText='Sun raha hu... Bolo Ali!';r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById('voiceRes').innerText='Tumne bola: '+t+'\nJawab: Wah Ali! Bahut badhiya sawal hai! Iske liye AI Mode me likh ke pucho!';let u=new SpeechSynthesisUtterance('Namaste Ali! Tumne bola '+t);u.lang='hi-IN';speechSynthesis.speak(u)};r.start()}
+function getLoc(){document.getElementById('mapBox').style.display='block';document.getElementById('mapBox').scrollIntoView({behavior:'smooth'});document.getElementById('locInfo').innerText='Location le raha hu... Allow dabao!';fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{document.getElementById('locInfo').innerHTML='🌐 <b>IP:</b> '+d.ip+'<br>🏙️ <b>Sheher:</b> '+(d.city||'')+', '+(d.region||'')+'<br>🇮🇳 <b>Desh:</b> '+(d.country_name||'');document.getElementById('locMini').innerHTML='IP: '+d.ip+'<br>Sheher: '+(d.city||'');if(d.latitude){let lat=d.latitude,lon=d.longitude;document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(lon-0.3)+'%2C'+(lat-0.3)+'%2C'+(lon+0.3)+'%2C'+(lat+0.3)+'&layer=map&marker='+lat+'%2C'+lon;document.getElementById('gmapLink').href='https://www.google.com/maps?q='+lat+','+lon;}}).catch(e=>{});if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{let lat=pos.coords.latitude,lon=pos.coords.longitude;document.getElementById('locInfo').innerHTML+='<br><br>📍 <b>GPS:</b> '+lat+', '+lon;document.getElementById('mapFrame').src='https://www.openstreetmap.org/export/embed.html?bbox='+(lon-0.2)+'%2C'+(lat-0.2)+'%2C'+(lon+0.2)+'%2C'+(lat+0.2)+'&layer=map&marker='+lat+'%2C'+lon;document.getElementById('gmapLink').href='https://www.google.com/maps?q='+lat+','+lon;});}}
 function draw(){document.getElementById('game').innerHTML=board.map((v,i)=>`<button onclick="play(${i})">${v}</button>`).join('')}
 function play(i){if(board[i])return;board[i]=turn;turn=turn=='X'?'O':'X';draw()}
 function resetGame(){board=['','','','','','','','',''];turn='X';draw()}draw();
