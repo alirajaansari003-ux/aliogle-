@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aliogle</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:white;min-height:100vh;text-align:center}
+.logo{font-size:65px;font-weight:900;margin-top:50px}
+.logo b:nth-child(1){color:#4285F4}.logo b:nth-child(2){color:#EA4335}.logo b:nth-child(3){color:#FBBC05}.logo b:nth-child(4){color:#4285F4}.logo b:nth-child(5){color:#34A853}.logo b:nth-child(6){color:#EA4335}.logo b:nth-child(7){color:#FBBC05}
+.box{width:92%;max-width:650px;margin:25px auto;display:flex;background:white;border-radius:50px;overflow:hidden;padding:5px}
+.box input{flex:1;padding:15px 20px;border:none;outline:none;font-size:18px}
+.box button{border:none;border-radius:50%;width:50px;height:50px;font-size:22px;background:#f1f1f1}
+.box button:last-child{background:#4285F4;color:white}
+#results{text-align:left;max-width:650px;margin:20px auto;padding:0 15px;background:white;color:black;border-radius:15px}
+.item{padding:15px;border-bottom:1px solid #eee}
+.item a{font-size:18px;color:#1a0dab;text-decoration:none;font-weight:bold}
+.item p{color:#444;font-size:14px}
+</style>
+</head>
+<body>
+<div class="logo"><b>A</b><b>l</b><b>i</b><b>o</b><b>g</b><b>l</b><b>e</b></div>
+<p>India Ka Sabse Smart Search</p>
+<div class="box"><input id="q" placeholder="Kuch bhi search karo..."><button onclick="voice()">🎤</button><button onclick="search()">🔍</button></div>
+<div id="results"></div>
+<script>
+function voice(){
+let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Rec){alert('Chrome me chalega');return;}
+let r=new Rec(); r.lang='hi-IN';
+r.onresult=function(e){document.getElementById('q').value=e.results[0][0].transcript;search();}
+r.start();
+}
+async function search(){
+let query=document.getElementById('q').value.trim();
+if(!query) return;
+let box=document.getElementById('results');
+box.innerHTML='<p style="padding:15px">Searching...</p>';
+let res=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(query)+'&format=json&origin=*&srlimit=10');
+let data=await res.json();
+let html='';
+data.query.search.forEach(item=>{
+html+='<div class="item"><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(item.title)+'" target="_blank">'+item.title+'</a><p>'+item.snippet.replace(/<[^>]*>/g,'')+'</p></div>';
+});
+box.innerHTML=html;
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') search()});
+</script>
+</body>
+</html>
